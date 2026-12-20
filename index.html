@@ -488,54 +488,24 @@
     let isAdminMode = readSessionAdmin();
 
     const INITIAL_JOBS = [
-      {
-        id: 'ce-1', entity: 'DIRESA Puno', title: 'Licenciado(a) en Enfermería - Estrategia de Inmunizaciones',
-        career: 'Enfermería', region: 'Puno', modality: 'CAS', salary: '3800', vacancies: 4,
-        startDate: '2026-12-15', endDate: '2026-12-26', link: 'https://www.gob.pe/diresapuno',
-        requirements: 'Título profesional en Enfermería, colegiatura y habilitación vigente, SERUMS culminado y experiencia mínima de 1 año.'
+   {
+        id: 'ce-1', entity: 'IMARPE', title: 'Título: Procesos CAS N° 001-2026 a N° 007-2026 (Motorista, Jefe de Ingeniería, Segundo Oficial, Especialista en Plataformas Flotantes, Biología Pesquera, Zooplancton y Microbiología)',
+        career: 'Biología Pesquera, Ingeniería, Microbiología, Afines', region: 'Callao / Lima (confirmar sede en bases)', modality: 'CAS N° 001-2026 a N° 007-2026', salary: 'Según bases', vacancies: 7,
+        startDate: '2026-12-30', endDate: '2026-12-30', link: 'https://www.gob.pe/institucion/imarpe/informes-publicaciones/8953097-convocatorias-cas-2026',
+        requirements: 'Perfil: Especialistas científicos (biología pesquera, zooplancton, microbiología) y personal técnico/oficial de navegación e ingeniería marítima (motorista, jefe de ingeniería, segundo oficial, plataformas flotantes). Requisitos: Título o certificación técnica/marítima según la plaza, experiencia comprobable en investigación marina o embarcaciones, y documentación al día según cada proceso del 001 al 007-2026.'
       },
       {
-        id: 'ce-2', entity: 'MINSA - Sede Central', title: 'Especialista en Desarrollo de Sistemas Web y Bases de Datos',
-        career: 'Ingeniería de Sistemas', region: 'Lima', modality: 'CAS', salary: '6500 - 7500', vacancies: 1,
-        startDate: '2026-12-14', endDate: '2026-12-20', link: 'https://www.gob.pe/minsa',
-        requirements: 'Título en Ingeniería de Sistemas o Informática. Experiencia de 3 años en el sector público.'
+        id: 'ce-2', entity: 'Ministerio Público (MPFN)', title: 'Convocatoria CAS N° 198-2026 (U.E. 010 / Instituto de Medicina Legal y Ciencias Forenses)',
+        career: 'Medicina legal, ciencias forenses y afines', region: 'nacional', modality: 'CAS N° 198-2026', salary: 'Según bases', vacancies: 4,
+        startDate: '2026-12-30', endDate: '2026-12-30', link: 'https://portal.mpfn.gob.pe/convoca-proceso/convocatorias/convocatorias',
+        requirements: 'Perfil: Profesionales o técnicos en ciencias de la salud, medicina legal, ciencias forenses o especialidades afines según el puesto.Requisitos: Formación académica acreditada, experiencia general/específica según bases, colegiatura y habilitación vigente (cuando aplique), no contar con impedimentos para contratar con el Estado.'
       },
       {
-        id: 'ce-3', entity: 'EsSalud - Red Asistencial Puno', title: 'Médico General para Atención Primaria',
-        career: 'Medicina', region: 'Puno', modality: 'D.L. 728', salary: '6900', vacancies: 2,
-        startDate: '2026-12-10', endDate: '2026-12-29', link: 'https://www.essalud.gob.pe/',
-        requirements: 'Médico Cirujano colegiado y habilitado, resolución de término de SERUMS.'
+        id: 'ce-3', entity: 'MINSA Móvil (Unidad Ejecutora 151)', title: 'Proceso de Selección CAS N° 002-2026',
+        career: 'Según bases', region: 'Lima', modality: 'CAS N° 002-2026', salary: 'Según bases', vacancies: 5,
+        startDate: '2026-12-07', endDate: '2026-12-22', link: 'https://www.gob.pe/institucion/minsamovil/informes-publicaciones/8892550-proceso-de-seleccion-cas-n-002-2026-minsa-movil',
+        requirements: 'Proceso de Selección CAS N° 002-2026'
       },
-      {
-        id: 'ce-4', entity: 'Hospital Nacional Dos de Mayo', title: 'Químico Farmacéutico - Unidad de Dosis Unitaria',
-        career: 'Farmacia', region: 'Lima', modality: 'CAS', salary: '4500', vacancies: 2,
-        startDate: '2026-12-12', endDate: '2026-12-19', link: 'https://www.gob.pe/hdosdemayo',
-        requirements: 'Título de Químico Farmacéutico, habilitación vigente y 2 años en farmacia hospitalaria.'
-      },
-      {
-        id: 'ce-5', entity: 'Red de Salud Puno', title: 'Técnico(a) en Enfermería para Centro de Salud',
-        career: 'Técnicos en Salud', region: 'Puno', modality: 'Locación de Servicios', salary: '2200', vacancies: 5,
-        startDate: '2026-12-16', endDate: '2026-12-24', link: 'https://www.gob.pe/regionpuno',
-        requirements: 'Título técnico registrado, RNP vigente y experiencia en triaje.'
-      },
-      {
-        id: 'ce-6', entity: 'Ministerio Público - Distrito Fiscal de Lima', title: 'Asistente Administrativo - Área de Logística',
-        career: 'Administración', region: 'Lima', modality: 'D.L. 728', salary: '4200', vacancies: 3,
-        startDate: '2026-12-01', endDate: '2026-12-15', link: 'https://www.mpfn.gob.pe/',
-        requirements: 'Bachiller o titulado en Administración. Certificación OSCE vigente.'
-      },
-      {
-        id: 'ce-7', entity: 'SUNARP - Zona Registral N° X', title: 'Analista Contable y Presupuestal',
-        career: 'Contabilidad', region: 'Cusco', modality: 'CAS', salary: '5800', vacancies: 1,
-        startDate: '2026-12-17', endDate: '2026-12-28', link: 'https://www.gob.pe/sunarp',
-        requirements: 'Contador Público Colegiado. Experiencia mínima de 2 años en SIAF-SP.'
-      },
-      {
-        id: 'ce-8', entity: 'Gobierno Regional de Arequipa', title: 'Especialista Legal en Contrataciones del Estado',
-        career: 'Derecho', region: 'Arequipa', modality: 'Locación de Servicios', salary: '5000 - 5500', vacancies: 1,
-        startDate: '2026-12-05', endDate: '2026-12-17', link: 'https://www.gob.pe/regionarequipa',
-        requirements: 'Abogado colegiado, RNP vigente y 3 años en contrataciones del Estado.'
-      }
     ];
 
     function refreshIcons() {
