@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chambikuy | Convocatorias del Estado Peruano</title>
+  <meta name="description" content="Portal independiente de difusión de convocatorias del Estado Peruano filtradas por carrera, región y modalidad. MINSA, DIRESA, EsSalud, Puno, Lima y más.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Chambikuy | Convocatorias del Estado Peruano">
+  <meta property="og:description" content="Convocatorias públicas en Perú con fechas de inicio y cierre, filtros por profesión y enlaces a bases oficiales.">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Chambikuy",
+    "description": "Portal independiente de convocatorias del Estado Peruano",
+    "inLanguage": "es-PE"
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            navy: { 800: '#162d50', 900: '#0f203a', 950: '#0a1628' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f4f6f9; }
+    .badge-pulse { animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+    .ad-box { min-height: 96px; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Header Principal -->
+  <header class="bg-navy-900 text-white sticky top-0 z-30 shadow-md border-b border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center shadow-inner text-navy-950 font-extrabold text-xl">
+          CK
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-none flex items-center gap-1.5">
+            Chambi<span class="text-emerald-400">kuy</span>
+            <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider bg-navy-800 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/30">Perú</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5 hidden sm:block">Convocatorias del Estado filtradas por carrera, sin rodeos.</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-300">
+        <button type="button" onclick="openLegalModal('about')" class="hover:text-emerald-400 transition cursor-pointer">Acerca de</button>
+        <button type="button" onclick="openLegalModal('privacy')" class="hover:text-emerald-400 transition cursor-pointer">Privacidad</button>
+        <button type="button" onclick="openLegalModal('contact')" class="hover:text-emerald-400 transition cursor-pointer">Contacto</button>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" id="adminModeBtn" onclick="toggleAdminMode()" class="text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-slate-600/80 hover:bg-navy-800 transition flex items-center gap-1.5 text-slate-200 cursor-pointer" title="Iniciar sesión como administrador">
+          <span id="adminModeIconWrap" class="inline-flex"><i data-lucide="lock" class="w-4 h-4 text-amber-400"></i></span>
+          <span id="adminModeLabel">Modo Admin</span>
+        </button>
+
+        <button type="button" id="publishHeaderBtn" onclick="openPublishModal()" class="hidden bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-lg shadow transition items-center gap-1.5 cursor-pointer">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Publicar Convocatoria</span>
+          <span class="sm:hidden">Publicar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Compacto + Buscador Principal -->
+  <section class="bg-navy-900 text-white pb-8 pt-5 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="max-w-3xl mb-5">
+        <p class="sm:hidden text-xs text-emerald-300 font-medium mb-1">Convocatorias del Estado filtradas por carrera, sin rodeos.</p>
+        <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+          Encuentra tu próxima plaza en <span class="text-emerald-400">el Estado</span>
+        </h2>
+        <p class="text-sm text-slate-300 mt-1.5">
+          Actualizado al <span id="currentDateLabel" class="font-semibold text-white">19 de diciembre de 2026</span> • Enfocado en MINSA, DIRESA, EsSalud, Puno, Lima y todo el Perú.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-2 shadow-xl flex flex-col md:flex-row gap-2 text-slate-800">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="renderJobs()"
+            placeholder="Buscar por entidad (ej. DIRESA, MINSA), cargo o palabra clave..."
+            class="w-full pl-11 pr-4 py-3 rounded-xl text-sm bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
+          >
+        </div>
+        <button type="button" onclick="renderJobs()" class="bg-navy-900 hover:bg-navy-800 text-white font-semibold px-6 py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="search" class="w-4 h-4"></i>
+          Buscar Plazas
+        </button>
+      </div>
+
+      <!-- Estadísticas -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+        <div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-slate-700/60 flex items-center justify-center text-white"><i data-lucide="briefcase" class="w-5 h-5"></i></div>
+          <div>
+            <p class="text-[11px] text-slate-300 uppercase tracking-wide font-medium">Total Plazas</p>
+            <p id="statTotal" class="text-lg font-extrabold text-white leading-tight">0</p>
+          </div>
+        </div>
+        <div class="bg-emerald-950/60 border border-emerald-500/30 rounded-xl p-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400"><i data-lucide="check-circle-2" class="w-5 h-5"></i></div>
+          <div>
+            <p class="text-[11px] text-emerald-200 uppercase tracking-wide font-medium">Abiertas</p>
+            <p id="statOpen" class="text-lg font-extrabold text-emerald-400 leading-tight">0</p>
+          </div>
+        </div>
+        <div class="bg-amber-950/60 border border-amber-500/30 rounded-xl p-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-400"><i data-lucide="clock" class="w-5 h-5"></i></div>
+          <div>
+            <p class="text-[11px] text-amber-200 uppercase tracking-wide font-medium">Cierran Pronto</p>
+            <p id="statSoon" class="text-lg font-extrabold text-amber-400 leading-tight">0</p>
+          </div>
+        </div>
+        <div class="bg-rose-950/60 border border-rose-500/30 rounded-xl p-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-rose-500/20 flex items-center justify-center text-rose-400"><i data-lucide="x-circle" class="w-5 h-5"></i></div>
+          <div>
+            <p class="text-[11px] text-rose-200 uppercase tracking-wide font-medium">Cerradas</p>
+            <p id="statClosed" class="text-lg font-extrabold text-rose-400 leading-tight">0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido Principal -->
+  <main class="max-w-7xl mx-auto px-4 py-6 w-full flex-1">
+    <!-- Slot AdSense Superior -->
+    <div id="adSlotTopContainer" class="mb-6 bg-white rounded-2xl border border-slate-200 p-3 ad-box flex flex-col items-center justify-center">
+      <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold mb-1.5">Publicidad</span>
+      <div id="adSlotTopTarget" class="w-full flex justify-center text-xs text-slate-400">Espacio AdSense Superior (Auto / Horizontal)</div>
+    </div>
+
+    <!-- Panel de Filtros -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-6">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2 text-sm font-bold text-navy-900">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-emerald-600"></i>
+          Filtrar Convocatorias
+        </div>
+        <button type="button" onclick="resetFilters()" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700 hover:underline flex items-center gap-1 cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          Limpiar filtros
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Profesión / Carrera</label>
+          <select id="filterCareer" onchange="renderJobs()" class="w-full text-sm rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+            <option value="Todas">Todas las carreras</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Región</label>
+          <select id="filterRegion" onchange="renderJobs()" class="w-full text-sm rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+            <option value="Todas">Todas las regiones</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Modalidad</label>
+          <select id="filterModality" onchange="renderJobs()" class="w-full text-sm rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+            <option value="Todas">Todas las modalidades</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Estado</label>
+          <select id="filterStatus" onchange="renderJobs()" class="w-full text-sm rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+            <option value="Todas">Todos los estados</option>
+            <option value="Abierta">🟢 Abierta</option>
+            <option value="Cierra pronto">🟡 Cierra pronto</option>
+            <option value="Cerrada">🔴 Cerrada</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de resultados -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+      <p id="resultsCount" class="text-sm font-medium text-slate-600">Mostrando 0 convocatorias</p>
+      <div class="flex items-center gap-2 text-xs text-slate-500">
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Abierta</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Cierra hoy/mañana</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Cerrada</span>
+      </div>
+    </div>
+
+    <!-- Grid de Tarjetas -->
+    <div id="jobsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+    <!-- Estado vacío -->
+    <div id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center mt-4">
+      <div class="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-3 text-slate-400">
+        <i data-lucide="search-x" class="w-7 h-7"></i>
+      </div>
+      <h3 class="text-base font-bold text-slate-800">No encontramos convocatorias con esos filtros</h3>
+      <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Prueba limpiando los filtros o buscando otra palabra clave.</p>
+      <button type="button" onclick="resetFilters()" class="mt-4 bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold px-4 py-2 rounded-xl transition cursor-pointer">
+        Ver todas las convocatorias
+      </button>
+    </div>
+
+    <!-- Slot AdSense Inferior -->
+    <div id="adSlotBottomContainer" class="mt-8 bg-white rounded-2xl border border-slate-200 p-3 ad-box flex flex-col items-center justify-center">
+      <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold mb-1.5">Publicidad</span>
+      <div id="adSlotBottomTarget" class="w-full flex justify-center text-xs text-slate-400">Espacio AdSense Inferior (Multiplex / Auto)</div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-6">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2 text-center md:text-left">
+        <span class="font-extrabold text-navy-900 text-sm">Chambi<span class="text-emerald-600">kuy</span></span>
+        <span>• © 2026 Portal independiente de difusión. No representa a entidades del Estado.</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button type="button" onclick="openLegalModal('about')" class="hover:text-emerald-600 font-medium transition cursor-pointer">Acerca de</button>
+        <button type="button" onclick="openLegalModal('privacy')" class="hover:text-emerald-600 font-medium transition cursor-pointer">Política de Privacidad</button>
+        <button type="button" onclick="openLegalModal('terms')" class="hover:text-emerald-600 font-medium transition cursor-pointer">Términos</button>
+        <button type="button" onclick="openLegalModal('disclaimer')" class="hover:text-emerald-600 font-medium transition cursor-pointer">Aviso Legal</button>
+        <button type="button" onclick="openLegalModal('contact')" class="hover:text-emerald-600 font-medium transition cursor-pointer">Contacto</button>
+        <button type="button" id="footerAdminBtn" onclick="openPublishModal()" class="hover:text-emerald-600 font-semibold transition cursor-pointer">Acceso Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: Páginas Legales -->
+  <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl relative">
+      <button type="button" onclick="closeModal('legalModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="legalContent" class="space-y-3 text-sm text-slate-700 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Detalle -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
+      <button type="button" onclick="closeModal('detailModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Publicar / Editar -->
+  <div id="publishModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl relative">
+      <button type="button" onclick="closeModal('publishModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 rounded-xl bg-navy-900 text-emerald-400 flex items-center justify-center">
+          <i data-lucide="file-plus-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="publishModalTitle" class="text-lg font-extrabold text-navy-900">Publicar Nueva Convocatoria</h3>
+          <p class="text-xs text-slate-500">Se guardará automáticamente en tu navegador (localStorage).</p>
+        </div>
+      </div>
+
+      <form id="jobForm" onsubmit="handleSaveJob(event)" class="space-y-4">
+        <input type="hidden" id="jobId">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Entidad Pública *</label>
+            <input type="text" id="jobEntity" required placeholder="Ej. DIRESA Puno / MINSA" class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Título del Puesto / Convocatoria *</label>
+            <input type="text" id="jobTitle" required placeholder="Ej. Lic. en Enfermería - CAS N° 045" class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Profesión / Carrera *</label>
+            <input type="text" id="jobCareer" list="careerSuggestions" required placeholder="Ej. Psicología, Enfermería..." class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <datalist id="careerSuggestions">
+              <option value="Enfermería">
+              <option value="Medicina">
+              <option value="Farmacia">
+              <option value="Ingeniería de Sistemas">
+              <option value="Administración">
+              <option value="Contabilidad">
+              <option value="Derecho">
+              <option value="Técnicos en Salud">
+              <option value="Obstetricia">
+              <option value="Odontología">
+              <option value="Psicología">
+              <option value="Economía">
+              <option value="Ingeniería Civil">
+            </datalist>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Región *</label>
+            <input type="text" id="jobRegion" list="regionSuggestions" required placeholder="Ej. Puno, Lima, Tacna..." class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <datalist id="regionSuggestions">
+              <option value="Puno">
+              <option value="Lima">
+              <option value="Arequipa">
+              <option value="Cusco">
+              <option value="Tacna">
+              <option value="Moquegua">
+              <option value="Piura">
+              <option value="La Libertad">
+              <option value="Junín">
+              <option value="Lambayeque">
+              <option value="Callao">
+              <option value="Nacional / Remoto">
+            </datalist>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Modalidad *</label>
+            <input type="text" id="jobModality" list="modalitySuggestions" required placeholder="Ej. CAS, D.L. 728, Practicante..." class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <datalist id="modalitySuggestions">
+              <option value="CAS">
+              <option value="D.L. 728">
+              <option value="Locación de Servicios">
+              <option value="D.L. 276">
+              <option value="Prácticas Profesionales">
+              <option value="Prácticas Preprofesionales">
+              <option value="CAP">
+              <option value="Servir">
+            </datalist>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Remuneración (S/ monto o rango) *</label>
+            <input type="text" id="jobSalary" required placeholder="Ej. 3500 o 2500 - 4500" class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <p class="text-[11px] text-slate-400 mt-1">Puedes escribir un monto fijo (3500) o un rango (2500 - 4500).</p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Número de Vacantes *</label>
+            <input type="number" id="jobVacancies" required min="1" value="1" class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Fecha de Inicio *</label>
+            <input type="date" id="jobStartDate" required class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Fecha de Fin (Cierre) *</label>
+            <input type="date" id="jobEndDate" required class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Enlace directo a Bases / PDF oficial *</label>
+          <input type="url" id="jobLink" required placeholder="https://www.gob.pe/..." class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Breve descripción de requisitos</label>
+          <textarea id="jobRequirements" rows="3" class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closeModal('publishModal')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow transition flex items-center gap-2 cursor-pointer">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            Guardar Convocatoria
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Login Admin -->
+  <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl relative">
+      <button type="button" onclick="closeModal('loginModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="w-12 h-12 rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center mb-4">
+        <i data-lucide="shield-check" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-xl font-extrabold text-navy-900">Acceso Administrador</h3>
+      <!--<p class="text-xs text-slate-500 mt-1">Usuario: <strong class="text-slate-700"></strong> • Contraseña: <strong class="text-slate-700"></strong></p>-->
+
+      <form id="loginForm" onsubmit="handleAdminLogin(event)" class="space-y-4 mt-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Usuario</label>
+          <input type="text" id="loginUser" required autocomplete="username" placeholder="" class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Contraseña</label>
+          <input type="password" id="loginPass" required autocomplete="current-password" placeholder="" class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <p id="loginError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">Usuario o contraseña incorrectos.</p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-emerald-600 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="log-in" class="w-4 h-4"></i> Ingresar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirmar Eliminación -->
+  <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="trash-2" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-lg font-extrabold text-navy-900">¿Eliminar convocatoria?</h3>
+      <p class="text-sm text-slate-500 mt-1">Esta acción quitará la plaza de tu lista local de forma permanente.</p>
+      <div class="flex gap-3 mt-5">
+        <button type="button" onclick="closeModal('deleteModal')" class="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">Cancelar</button>
+        <button type="button" onclick="confirmDeleteJob()" class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white transition cursor-pointer">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-navy-900 text-white text-sm font-medium px-5 py-3 rounded-2xl shadow-xl items-center gap-2 border border-navy-800">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMessage">Acción realizada</span>
+  </div>
+
+  <script>
+    const ADSENSE_CONFIG = {
+      publisherId: '',
+      enableAutoAds: true,
+      slots: { top: '', feed: '', bottom: '' }
+    };
+
+    const TODAY_STR = '2026-12-19';
+    const STORAGE_KEY = 'chambikuy_convocatorias_v1';
+    const ADMIN_SESSION_KEY = 'chambikuy_admin_session';
+    const ADMIN_CREDENTIALS = { user: 'admin', pass: 'chamba2026' };
+
+    let memoryJobs = null;
+    let pendingDeleteId = null;
+    let pendingOpenPublishAfterLogin = false;
+
+    function readSessionAdmin() {
+      try { return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true'; }
+      catch (e) { return false; }
+    }
+
+    function writeSessionAdmin(val) {
+      try {
+        if (val) sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+        else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      } catch (e) {}
+    }
+
+    let isAdminMode = readSessionAdmin();
+
+    const INITIAL_JOBS = [
+      {
+        id: 'ce-1', entity: 'DIRESA Puno', title: 'Licenciado(a) en Enfermería - Estrategia de Inmunizaciones',
+        career: 'Enfermería', region: 'Puno', modality: 'CAS', salary: '3800', vacancies: 4,
+        startDate: '2026-12-15', endDate: '2026-12-26', link: 'https://www.gob.pe/diresapuno',
+        requirements: 'Título profesional en Enfermería, colegiatura y habilitación vigente, SERUMS culminado y experiencia mínima de 1 año.'
+      },
+      {
+        id: 'ce-2', entity: 'MINSA - Sede Central', title: 'Especialista en Desarrollo de Sistemas Web y Bases de Datos',
+        career: 'Ingeniería de Sistemas', region: 'Lima', modality: 'CAS', salary: '6500 - 7500', vacancies: 1,
+        startDate: '2026-12-14', endDate: '2026-12-20', link: 'https://www.gob.pe/minsa',
+        requirements: 'Título en Ingeniería de Sistemas o Informática. Experiencia de 3 años en el sector público.'
+      },
+      {
+        id: 'ce-3', entity: 'EsSalud - Red Asistencial Puno', title: 'Médico General para Atención Primaria',
+        career: 'Medicina', region: 'Puno', modality: 'D.L. 728', salary: '6900', vacancies: 2,
+        startDate: '2026-12-10', endDate: '2026-12-29', link: 'https://www.essalud.gob.pe/',
+        requirements: 'Médico Cirujano colegiado y habilitado, resolución de término de SERUMS.'
+      },
+      {
+        id: 'ce-4', entity: 'Hospital Nacional Dos de Mayo', title: 'Químico Farmacéutico - Unidad de Dosis Unitaria',
+        career: 'Farmacia', region: 'Lima', modality: 'CAS', salary: '4500', vacancies: 2,
+        startDate: '2026-12-12', endDate: '2026-12-19', link: 'https://www.gob.pe/hdosdemayo',
+        requirements: 'Título de Químico Farmacéutico, habilitación vigente y 2 años en farmacia hospitalaria.'
+      },
+      {
+        id: 'ce-5', entity: 'Red de Salud Puno', title: 'Técnico(a) en Enfermería para Centro de Salud',
+        career: 'Técnicos en Salud', region: 'Puno', modality: 'Locación de Servicios', salary: '2200', vacancies: 5,
+        startDate: '2026-12-16', endDate: '2026-12-24', link: 'https://www.gob.pe/regionpuno',
+        requirements: 'Título técnico registrado, RNP vigente y experiencia en triaje.'
+      },
+      {
+        id: 'ce-6', entity: 'Ministerio Público - Distrito Fiscal de Lima', title: 'Asistente Administrativo - Área de Logística',
+        career: 'Administración', region: 'Lima', modality: 'D.L. 728', salary: '4200', vacancies: 3,
+        startDate: '2026-12-01', endDate: '2026-12-15', link: 'https://www.mpfn.gob.pe/',
+        requirements: 'Bachiller o titulado en Administración. Certificación OSCE vigente.'
+      },
+      {
+        id: 'ce-7', entity: 'SUNARP - Zona Registral N° X', title: 'Analista Contable y Presupuestal',
+        career: 'Contabilidad', region: 'Cusco', modality: 'CAS', salary: '5800', vacancies: 1,
+        startDate: '2026-12-17', endDate: '2026-12-28', link: 'https://www.gob.pe/sunarp',
+        requirements: 'Contador Público Colegiado. Experiencia mínima de 2 años en SIAF-SP.'
+      },
+      {
+        id: 'ce-8', entity: 'Gobierno Regional de Arequipa', title: 'Especialista Legal en Contrataciones del Estado',
+        career: 'Derecho', region: 'Arequipa', modality: 'Locación de Servicios', salary: '5000 - 5500', vacancies: 1,
+        startDate: '2026-12-05', endDate: '2026-12-17', link: 'https://www.gob.pe/regionarequipa',
+        requirements: 'Abogado colegiado, RNP vigente y 3 años en contrataciones del Estado.'
+      }
+    ];
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function initAdSense() {
+      if (!ADSENSE_CONFIG.publisherId || !ADSENSE_CONFIG.publisherId.startsWith('ca-pub-')) return;
+
+      if (ADSENSE_CONFIG.enableAutoAds && !document.getElementById('adsense-script')) {
+        const script = document.createElement('script');
+        script.id = 'adsense-script';
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(ADSENSE_CONFIG.publisherId)}`;
+        document.head.appendChild(script);
+      }
+
+      const mountSlot = (targetId, slotId) => {
+        const target = document.getElementById(targetId);
+        if (!target || !slotId) return;
+        target.innerHTML = `<ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="${ADSENSE_CONFIG.publisherId}" data-ad-slot="${slotId}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+      };
+
+      mountSlot('adSlotTopTarget', ADSENSE_CONFIG.slots.top);
+      mountSlot('adSlotBottomTarget', ADSENSE_CONFIG.slots.bottom);
+    }
+
+    function loadJobs() {
+      if (Array.isArray(memoryJobs)) return [...memoryJobs];
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            memoryJobs = parsed;
+            return [...memoryJobs];
+          }
+        }
+      } catch (e) {}
+      memoryJobs = [...INITIAL_JOBS];
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryJobs)); } catch (e) {}
+      return [...memoryJobs];
+    }
+
+    function saveJobs(jobs) {
+      memoryJobs = [...jobs];
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryJobs)); } catch (e) {}
+    }
+
+    function updateCareerFilterOptions(jobs) {
+      const select = document.getElementById('filterCareer');
+      if (!select) return;
+      const currentVal = select.value || 'Todas';
+      const careersSet = new Set(jobs.map(j => (j.career || '').trim()).filter(Boolean));
+      const sortedCareers = Array.from(careersSet).sort((a, b) => a.localeCompare(b, 'es'));
+
+      select.innerHTML = '<option value="Todas">Todas las carreras</option>' +
+        sortedCareers.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+
+      if (currentVal !== 'Todas' && sortedCareers.includes(currentVal)) {
+        select.value = currentVal;
+      } else {
+        select.value = 'Todas';
+      }
+    }
+
+    function updateRegionFilterOptions(jobs) {
+      const select = document.getElementById('filterRegion');
+      if (!select) return;
+      const currentVal = select.value || 'Todas';
+      const regionsSet = new Set(jobs.map(j => (j.region || '').trim()).filter(Boolean));
+      const sortedRegions = Array.from(regionsSet).sort((a, b) => a.localeCompare(b, 'es'));
+
+      select.innerHTML = '<option value="Todas">Todas las regiones</option>' +
+        sortedRegions.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+
+      if (currentVal !== 'Todas' && sortedRegions.includes(currentVal)) {
+        select.value = currentVal;
+      } else {
+        select.value = 'Todas';
+      }
+    }
+
+    function updateModalityFilterOptions(jobs) {
+      const select = document.getElementById('filterModality');
+      if (!select) return;
+      const currentVal = select.value || 'Todas';
+      const modalitiesSet = new Set(jobs.map(j => (j.modality || '').trim()).filter(Boolean));
+      const sortedModalities = Array.from(modalitiesSet).sort((a, b) => a.localeCompare(b, 'es'));
+
+      select.innerHTML = '<option value="Todas">Todas las modalidades</option>' +
+        sortedModalities.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+
+      if (currentVal !== 'Todas' && sortedModalities.includes(currentVal)) {
+        select.value = currentVal;
+      } else {
+        select.value = 'Todas';
+      }
+    }
+
+    function getJobStatusInfo(startDateStr, endDateStr) {
+      const today = new Date(TODAY_STR + 'T00:00:00');
+      const end = new Date(endDateStr + 'T00:00:00');
+      const diffDays = Math.round((end.getTime() - today.getTime()) / 86400000);
+
+      if (diffDays < 0) return { key: 'Cerrada', label: 'Cerrada', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200', dotClass: 'bg-rose-500', daysText: 'Convocatoria finalizada' };
+      if (diffDays === 0) return { key: 'Cierra pronto', label: 'Cierra hoy', badgeClass: 'bg-amber-50 text-amber-800 border-amber-300 badge-pulse', dotClass: 'bg-amber-500', daysText: '¡Último día para postular!' };
+      if (diffDays === 1) return { key: 'Cierra pronto', label: 'Cierra mañana', badgeClass: 'bg-amber-50 text-amber-800 border-amber-300 badge-pulse', dotClass: 'bg-amber-500', daysText: 'Queda 1 día' };
+      return { key: 'Abierta', label: 'Abierta', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200', dotClass: 'bg-emerald-500', daysText: `Cierra en ${diffDays} días` };
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    // Soporta monto numérico único (ej. 3500) o rango (ej. 2500 - 4500)
+    function formatSalary(salaryVal) {
+      if (salaryVal === null || salaryVal === undefined) return 'A convenir';
+      const raw = String(salaryVal).trim();
+      if (!raw) return 'A convenir';
+
+      // Si es solo un número
+      if (/^\d+(\.\d+)?$/.test(raw)) {
+        return 'S/ ' + Number(raw).toLocaleString('es-PE');
+      }
+
+      // Si es un rango tipo "2500 - 4500" o "2500 a 4500"
+      const rangeMatch = raw.match(/^(?:S\/\.?\s*)?(\d+(?:[.,]\d+)?)\s*(?:-|–|a|al)\s*(?:S\/\.?\s*)?(\d+(?:[.,]\d+)?)$/i);
+      if (rangeMatch) {
+        const min = Number(rangeMatch[1].replace(',', ''));
+        const max = Number(rangeMatch[2].replace(',', ''));
+        if (!isNaN(min) && !isNaN(max)) {
+          return `S/ ${min.toLocaleString('es-PE')} - S/ ${max.toLocaleString('es-PE')}`;
+        }
+      }
+
+      // Si ya incluye "S/" u otro texto personalizado
+      if (/^S\//i.test(raw)) return raw;
+      return raw;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderJobs() {
+      const jobs = loadJobs();
+      updateCareerFilterOptions(jobs);
+      updateRegionFilterOptions(jobs);
+      updateModalityFilterOptions(jobs);
+
+      const search = document.getElementById('searchInput').value.toLowerCase().trim();
+      const career = document.getElementById('filterCareer').value;
+      const region = document.getElementById('filterRegion').value;
+      const modality = document.getElementById('filterModality').value;
+      const statusFilter = document.getElementById('filterStatus').value;
+
+      let totalOpen = 0, totalSoon = 0, totalClosed = 0;
+      jobs.forEach(j => {
+        const key = getJobStatusInfo(j.startDate, j.endDate).key;
+        if (key === 'Abierta') totalOpen++;
+        else if (key === 'Cierra pronto') totalSoon++;
+        else totalClosed++;
+      });
+
+      document.getElementById('statTotal').textContent = jobs.length;
+      document.getElementById('statOpen').textContent = totalOpen;
+      document.getElementById('statSoon').textContent = totalSoon;
+      document.getElementById('statClosed').textContent = totalClosed;
+
+      const filtered = jobs.filter(job => {
+        const st = getJobStatusInfo(job.startDate, job.endDate);
+        const matchesSearch = !search || job.entity.toLowerCase().includes(search) || job.title.toLowerCase().includes(search) || (job.career && job.career.toLowerCase().includes(search)) || (job.region && job.region.toLowerCase().includes(search)) || (job.requirements && job.requirements.toLowerCase().includes(search));
+        return matchesSearch && (career === 'Todas' || job.career === career) && (region === 'Todas' || job.region === region) && (modality === 'Todas' || job.modality === modality) && (statusFilter === 'Todas' || st.key === statusFilter);
+      });
+
+      const orderMap = { 'Cierra pronto': 0, 'Abierta': 1, 'Cerrada': 2 };
+      filtered.sort((a, b) => {
+        const sa = orderMap[getJobStatusInfo(a.startDate, a.endDate).key];
+        const sb = orderMap[getJobStatusInfo(b.startDate, b.endDate).key];
+        return sa !== sb ? sa - sb : a.endDate.localeCompare(b.endDate);
+      });
+
+      const grid = document.getElementById('jobsGrid');
+      const empty = document.getElementById('emptyState');
+      document.getElementById('resultsCount').textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'convocatoria' : 'convocatorias'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        refreshIcons();
+        return;
+      }
+
+      empty.classList.add('hidden');
+      const cardsHtml = [];
+      const hasFeedAd = Boolean(ADSENSE_CONFIG.publisherId && ADSENSE_CONFIG.slots.feed);
+
+      filtered.forEach((job, idx) => {
+        const st = getJobStatusInfo(job.startDate, job.endDate);
+        const isClosed = st.key === 'Cerrada';
+
+        cardsHtml.push(`
+          <article class="bg-white rounded-2xl border ${isClosed ? 'border-slate-200 opacity-85' : 'border-slate-200 hover:border-emerald-400 hover:shadow-md'} transition-all p-5 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-navy-900 bg-slate-100 px-2.5 py-1 rounded-lg line-clamp-1">${escapeHtml(job.entity)}</span>
+                <span class="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border ${st.badgeClass}">
+                  <span class="w-2 h-2 rounded-full ${st.dotClass}"></span>${st.label}
+                </span>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-900 leading-snug mb-3 line-clamp-2">${escapeHtml(job.title)}</h3>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg"><i data-lucide="graduation-cap" class="w-3 h-3"></i>${escapeHtml(job.career)}</span>
+                <span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg"><i data-lucide="map-pin" class="w-3 h-3"></i>${escapeHtml(job.region)}</span>
+                <span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-purple-50 text-purple-700 px-2.5 py-1 rounded-lg">${escapeHtml(job.modality)}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 bg-slate-50 rounded-xl p-3 mb-4 border border-slate-100">
+                <div><span class="block text-[10px] uppercase tracking-wider font-semibold text-slate-400">Remuneración</span><span class="text-sm font-extrabold text-emerald-700">${escapeHtml(formatSalary(job.salary))}</span></div>
+                <div class="border-l border-slate-200 pl-3"><span class="block text-[10px] uppercase tracking-wider font-semibold text-slate-400">Vacantes</span><span class="text-sm font-bold text-slate-800">${job.vacancies} ${job.vacancies == 1 ? 'plaza' : 'plazas'}</span></div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-500 mb-4 px-0.5">
+                <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>Inicio: <strong class="text-slate-700">${formatDate(job.startDate)}</strong></span>
+                <span class="flex items-center gap-1">Cierre: <strong class="${isClosed ? 'text-rose-600' : 'text-slate-900'}">${formatDate(job.endDate)}</strong></span>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <button type="button" onclick="openDetailModal('${job.id}')" class="w-full py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer ${isClosed ? 'bg-slate-200 hover:bg-slate-300 text-slate-700' : 'bg-navy-900 hover:bg-emerald-600 text-white shadow-sm'}">
+                <i data-lucide="file-text" class="w-4 h-4"></i>${isClosed ? 'Ver Detalle (Cerrada)' : 'Ver Bases / Postular'}
+              </button>
+              ${isAdminMode ? `
+                <div class="flex gap-2 pt-2 border-t border-slate-100">
+                  <button type="button" onclick="openEditModal('${job.id}')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition flex items-center justify-center gap-1 cursor-pointer"><i data-lucide="pencil" class="w-3.5 h-3.5"></i> Editar</button>
+                  <button type="button" onclick="openDeleteModal('${job.id}')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition flex items-center justify-center gap-1 cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Eliminar</button>
+                </div>` : ''}
+            </div>
+          </article>
+        `);
+
+        if ((idx + 1) % 6 === 0 && idx + 1 < filtered.length) {
+          cardsHtml.push(`
+            <div class="col-span-1 md:col-span-2 lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-3 ad-box flex flex-col items-center justify-center">
+              <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold mb-1.5">Publicidad</span>
+              <div class="w-full flex justify-center text-xs text-slate-400">
+                ${hasFeedAd
+                  ? `<ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="${ADSENSE_CONFIG.publisherId}" data-ad-slot="${ADSENSE_CONFIG.slots.feed}" data-ad-format="fluid" data-layout-key="-fb+5w+4e-db+86"></ins>`
+                  : 'Espacio AdSense Intercalado (In-Feed)'}
+              </div>
+            </div>
+          `);
+        }
+      });
+
+      grid.innerHTML = cardsHtml.join('');
+      refreshIcons();
+
+      if (hasFeedAd) {
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+      }
+    }
+
+    function openLegalModal(type) {
+      const pages = {
+        about: `<h3 class="text-xl font-extrabold text-navy-900">Acerca de Chambikuy</h3><p>Chambikuy es un portal independiente de difusión de convocatorias públicas en el Perú, con enfoque en salud (MINSA, DIRESA, EsSalud) y regiones como Puno y Lima.</p>`,
+        privacy: `<h3 class="text-xl font-extrabold text-navy-900">Política de Privacidad</h3><p>Este sitio puede usar cookies para medición y anuncios mediante <strong>Google AdSense</strong>. Las convocatorias creadas o editadas en el panel se guardan localmente en tu navegador.</p>`,
+        terms: `<h3 class="text-xl font-extrabold text-navy-900">Términos y Condiciones</h3><p>El acceso es informativo y gratuito. No se permiten clics inválidos o automatizados sobre los anuncios.</p>`,
+        disclaimer: `<h3 class="text-xl font-extrabold text-navy-900">Aviso Legal</h3><p>Chambikuy no representa al Estado Peruano ni a SERVIR. Verifica siempre las bases oficiales en gob.pe.</p>`,
+        contact: `<h3 class="text-xl font-extrabold text-navy-900">Contacto</h3><p>Consultas o correcciones: <strong>contacto@chambikuy.pe</strong>.</p>`
+      };
+      document.getElementById('legalContent').innerHTML = pages[type] || pages.about;
+      openModal('legalModal');
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('filterCareer').value = 'Todas';
+      document.getElementById('filterRegion').value = 'Todas';
+      document.getElementById('filterModality').value = 'Todas';
+      document.getElementById('filterStatus').value = 'Todas';
+      renderJobs();
+    }
+
+    function updateAdminUI() {
+      const btnEl = document.getElementById('adminModeBtn');
+      const labelEl = document.getElementById('adminModeLabel');
+      const iconWrap = document.getElementById('adminModeIconWrap');
+      const publishHeaderBtn = document.getElementById('publishHeaderBtn');
+      const footerAdminBtn = document.getElementById('footerAdminBtn');
+
+      if (isAdminMode) {
+        labelEl.textContent = 'Cerrar Sesión';
+        btnEl.classList.add('border-amber-400/70', 'bg-navy-800', 'text-amber-300');
+        btnEl.classList.remove('border-slate-600/80', 'text-slate-200');
+        iconWrap.innerHTML = '<i data-lucide="log-out" class="w-4 h-4 text-amber-400"></i>';
+        publishHeaderBtn.classList.remove('hidden');
+        publishHeaderBtn.classList.add('flex');
+        if (footerAdminBtn) footerAdminBtn.textContent = 'Publicar Plaza';
+      } else {
+        labelEl.textContent = 'Modo Admin';
+        btnEl.classList.remove('border-amber-400/70', 'bg-navy-800', 'text-amber-300');
+        btnEl.classList.add('border-slate-600/80', 'text-slate-200');
+        iconWrap.innerHTML = '<i data-lucide="lock" class="w-4 h-4 text-amber-400"></i>';
+        publishHeaderBtn.classList.add('hidden');
+        publishHeaderBtn.classList.remove('flex');
+        if (footerAdminBtn) footerAdminBtn.textContent = 'Acceso Admin';
+      }
+      refreshIcons();
+    }
+
+    function openLoginModal(openPublishAfter = false) {
+      pendingOpenPublishAfterLogin = openPublishAfter;
+      document.getElementById('loginForm').reset();
+      document.getElementById('loginError').classList.add('hidden');
+      openModal('loginModal');
+      setTimeout(() => {
+        const input = document.getElementById('loginUser');
+        if (input) input.focus();
+      }, 60);
+    }
+
+    function toggleAdminMode() {
+      if (isAdminMode) {
+        isAdminMode = false;
+        pendingOpenPublishAfterLogin = false;
+        writeSessionAdmin(false);
+        updateAdminUI();
+        renderJobs();
+        showToast('Sesión de administrador cerrada.');
+      } else {
+        openLoginModal(false);
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('loginUser').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value.trim();
+      if (user === ADMIN_CREDENTIALS.user && pass === ADMIN_CREDENTIALS.pass) {
+        isAdminMode = true;
+        writeSessionAdmin(true);
+        closeModal('loginModal');
+        updateAdminUI();
+        renderJobs();
+        showToast('Sesión iniciada. Ya puedes agregar convocatorias.');
+        if (pendingOpenPublishAfterLogin) {
+          pendingOpenPublishAfterLogin = false;
+          openPublishModal();
+        }
+      } else {
+        document.getElementById('loginError').classList.remove('hidden');
+      }
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      refreshIcons();
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      const anyOpen = document.querySelectorAll('.fixed.z-50.flex').length > 0;
+      if (!anyOpen) document.body.style.overflow = '';
+    }
+
+    function openDetailModal(id) {
+      const job = loadJobs().find(j => j.id === id);
+      if (!job) return;
+      const st = getJobStatusInfo(job.startDate, job.endDate);
+      document.getElementById('detailContent').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 mb-3 pr-8">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full border ${st.badgeClass}"><span class="w-2 h-2 rounded-full ${st.dotClass}"></span>${st.label} (${st.daysText})</span>
+          <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">${escapeHtml(job.modality)}</span>
+        </div>
+        <p class="text-xs font-bold text-emerald-700 uppercase tracking-wider">${escapeHtml(job.entity)}</p>
+        <h3 class="text-xl font-extrabold text-navy-900 mt-1 leading-snug">${escapeHtml(job.title)}</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-5">
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><span class="block text-[10px] font-semibold uppercase text-slate-400">Remuneración</span><span class="text-base font-extrabold text-emerald-700">${escapeHtml(formatSalary(job.salary))}</span></div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><span class="block text-[10px] font-semibold uppercase text-slate-400">Vacantes</span><span class="text-base font-bold text-slate-800">${job.vacancies}</span></div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 col-span-2 sm:col-span-1"><span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Región</span><span class="text-sm font-bold text-slate-800">${escapeHtml(job.region)}</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-navy-900/5 rounded-xl p-3.5 text-sm mb-5">
+          <span>Inicio: <strong>${formatDate(job.startDate)}</strong></span>
+          <span>Cierre: <strong>${formatDate(job.endDate)}</strong></span>
+        </div>
+        <div class="mb-6">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Requisitos y Perfil</h4>
+          <p class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-100">${escapeHtml(job.requirements || 'Revisa las bases oficiales.')}</p>
+        </div>
+        <a href="${escapeHtml(job.link)}" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+          <i data-lucide="external-link" class="w-4 h-4"></i> Ir a las Bases / PDF Oficial
+        </a>
+      `;
+      openModal('detailModal');
+    }
+
+    function openPublishModal() {
+      if (!isAdminMode) {
+        openLoginModal(true);
+        return;
+      }
+      document.getElementById('jobForm').reset();
+      document.getElementById('jobId').value = '';
+      document.getElementById('jobVacancies').value = '1';
+      document.getElementById('publishModalTitle').textContent = 'Publicar Nueva Convocatoria';
+      document.getElementById('jobStartDate').value = TODAY_STR;
+      document.getElementById('jobEndDate').value = '2026-12-26';
+      openModal('publishModal');
+    }
+
+    function openEditModal(id) {
+      if (!isAdminMode) {
+        openLoginModal(false);
+        return;
+      }
+      const job = loadJobs().find(j => j.id === id);
+      if (!job) return;
+      document.getElementById('jobId').value = job.id;
+      document.getElementById('jobEntity').value = job.entity;
+      document.getElementById('jobTitle').value = job.title;
+      document.getElementById('jobCareer').value = job.career;
+      document.getElementById('jobRegion').value = job.region;
+      document.getElementById('jobModality').value = job.modality;
+      document.getElementById('jobSalary').value = String(job.salary ?? '');
+      document.getElementById('jobVacancies').value = job.vacancies;
+      document.getElementById('jobStartDate').value = job.startDate;
+      document.getElementById('jobEndDate').value = job.endDate;
+      document.getElementById('jobLink').value = job.link;
+      document.getElementById('jobRequirements').value = job.requirements || '';
+      document.getElementById('publishModalTitle').textContent = 'Editar Convocatoria';
+      openModal('publishModal');
+    }
+
+    function handleSaveJob(e) {
+      e.preventDefault();
+      if (!isAdminMode) {
+        openLoginModal(false);
+        return;
+      }
+      const id = document.getElementById('jobId').value;
+      const startDate = document.getElementById('jobStartDate').value;
+      const endDate = document.getElementById('jobEndDate').value;
+      if (endDate < startDate) {
+        showToast('La fecha de fin no puede ser anterior a la de inicio.');
+        return;
+      }
+
+      const newJob = {
+        id: id || 'ce-' + Date.now(),
+        entity: document.getElementById('jobEntity').value.trim(),
+        title: document.getElementById('jobTitle').value.trim(),
+        career: document.getElementById('jobCareer').value.trim(),
+        region: document.getElementById('jobRegion').value.trim(),
+        modality: document.getElementById('jobModality').value.trim(),
+        salary: document.getElementById('jobSalary').value.trim(),
+        vacancies: Number(document.getElementById('jobVacancies').value),
+        startDate,
+        endDate,
+        link: document.getElementById('jobLink').value.trim(),
+        requirements: document.getElementById('jobRequirements').value.trim()
+      };
+
+      const jobs = loadJobs();
+      if (id) {
+        const idx = jobs.findIndex(j => j.id === id);
+        if (idx !== -1) jobs[idx] = newJob;
+        showToast('Convocatoria actualizada.');
+      } else {
+        jobs.unshift(newJob);
+        showToast('¡Nueva convocatoria publicada!');
+      }
+      saveJobs(jobs);
+      closeModal('publishModal');
+      renderJobs();
+    }
+
+    function openDeleteModal(id) {
+      if (!isAdminMode) {
+        openLoginModal(false);
+        return;
+      }
+      pendingDeleteId = id;
+      openModal('deleteModal');
+    }
+
+    function confirmDeleteJob() {
+      if (!pendingDeleteId) return;
+      saveJobs(loadJobs().filter(j => j.id !== pendingDeleteId));
+      pendingDeleteId = null;
+      closeModal('deleteModal');
+      renderJobs();
+      showToast('Convocatoria eliminada.');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateAdminUI();
+      renderJobs();
+      initAdSense();
+      refreshIcons();
+    });
+  </script>
+</body>
+</html>
